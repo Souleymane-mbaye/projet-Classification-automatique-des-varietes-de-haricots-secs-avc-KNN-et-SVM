@@ -1,0 +1,20 @@
+/* Test 1 - pile dynamique */
+#include <stdio.h>
+#include <stdlib.h>
+#define main menu_principal
+#include "pile_dynamique.c"
+#undef main
+static Pile p;
+static void etat(void) {
+    printf("Vide : %s | Pleine : %s | Taille : %d\n", estVide(&p) ? "oui" : "non",
+           estPleine(&p) ? "oui" : "non", taille(&p));
+}
+static void fin(int ok) { printf("Resultat : %s\n", ok ? "OK" : "ECHEC"); }
+
+int main(void) {
+    initialiser(&p);
+    etat();
+    fin(estVide(&p) && taille(&p) == 0);
+    detruire(&p);
+    return 0;
+}
